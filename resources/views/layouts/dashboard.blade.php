@@ -27,10 +27,18 @@
             </a>
 
             <div class="flex items-center gap-3">
-                <div class="hidden text-right sm:block">
-                    <p class="text-sm font-semibold leading-5 text-slate-900">{{ auth()->user()->name }}</p>
-                    <p class="text-xs leading-4 text-slate-500">{{ '@'.auth()->user()->username }}</p>
-                </div>
+                <a href="{{ route('profile.edit') }}" title="Edit profil"
+                    class="group flex items-center gap-2 rounded-xl py-1 pl-2 pr-1 transition hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400">
+                    <div class="hidden text-right sm:block">
+                        <p class="text-sm font-semibold leading-5 text-slate-900 group-hover:text-indigo-600">
+                            {{ auth()->user()->name }}
+                        </p>
+                        <p class="text-xs leading-4 text-slate-500">{{ '@'.auth()->user()->username }}</p>
+                    </div>
+                    <div class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-200 text-sm font-semibold text-slate-700 transition group-hover:bg-indigo-100 group-hover:text-indigo-700">
+                        {{ strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
+                    </div>
+                </a>
 
                 @if (auth()->user()->isAdmin())
                     <span class="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-200">
@@ -43,10 +51,6 @@
                         Mahasiswa
                     </span>
                 @endif
-
-                <div class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-200 text-sm font-semibold text-slate-700">
-                    {{ strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
-                </div>
 
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
@@ -69,6 +73,15 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                 </svg>
                 {{ session('status') }}
+            </div>
+        @endif
+
+        @if (session('error'))
+            <div class="mb-6 flex items-center gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800">
+                <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008v.008H12v-.008ZM21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+                {{ session('error') }}
             </div>
         @endif
 

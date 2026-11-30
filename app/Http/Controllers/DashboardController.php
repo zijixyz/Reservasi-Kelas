@@ -34,6 +34,8 @@ class DashboardController extends Controller
             'totalMenunggu' => $user->peminjaman()->where('status', 'pending')->count(),
             'totalDisetujui' => $user->peminjaman()->where('status', 'disetujui')->count(),
             'totalKelas' => Kelas::where('status', 'tersedia')->count(),
+            'kelas' => Kelas::orderBy('nama_kelas')->get(),
+            'riwayat' => $user->peminjaman()->with('kelas')->latest()->take(5)->get(),
         ]);
     }
 }

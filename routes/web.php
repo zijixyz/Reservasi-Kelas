@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PeminjamanController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -32,6 +34,19 @@ Route::post('/logout', [LoginController::class, 'destroy'])
 
 /*
 |--------------------------------------------------------------------------
+| Profil (semua pengguna yang sudah login)
+|--------------------------------------------------------------------------
+*/
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])
+        ->name('profile.edit');
+
+    Route::put('/profile', [ProfileController::class, 'update'])
+        ->name('profile.update');
+});
+
+/*
+|--------------------------------------------------------------------------
 | Dashboard (dilindungi login + role)
 |--------------------------------------------------------------------------
 */
@@ -43,4 +58,10 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'user'])
         ->name('user.dashboard');
+
+    Route::get('/reservasi/{kelas}/buat-laporan', [PeminjamanController::class, 'create'])
+        ->name('peminjaman.create');
+
+    Route::post('/reservasi/{kelas}', [PeminjamanController::class, 'store'])
+        ->name('peminjaman.store');
 });

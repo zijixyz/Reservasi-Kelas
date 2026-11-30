@@ -7,10 +7,12 @@ use Illuminate\Database\Eloquent\Model;
 class Peminjaman extends Model
 {
     protected $table = 'peminjaman';
+
     protected $primaryKey = 'id_peminjaman';
+
     protected $fillable = [
-        'id_user', 'id_kelas', 'tanggal', 'jam_mulai',
-        'jam_selesai', 'keperluan', 'status',
+        'id_user', 'id_kelas', 'nama_peminjam', 'nim', 'tanggal',
+        'jam_mulai', 'jam_selesai', 'keperluan', 'status',
     ];
 
     public function user()

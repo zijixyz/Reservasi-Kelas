@@ -8,16 +8,6 @@
         <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             Halo, {{ auth()->user()->name }} 👋
         </h1>
-        <p class="mt-1 text-sm text-slate-500">
-            @if (auth()->user()->nim)
-                NIM {{ auth()->user()->nim }}
-                @if (auth()->user()->organisasi)
-                    &middot; {{ auth()->user()->organisasi }}
-                @endif
-            @else
-                Selamat datang di sistem reservasi kelas.
-            @endif
-        </p>
     </div>
 
     <div class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -44,6 +34,71 @@
         @endforeach
     </div>
 
+    <div class="mt-8">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+                <h2 class="text-lg font-semibold tracking-tight text-slate-900">Ruangan Tersedia</h2>
+                <p class="mt-1 text-sm text-slate-500">Pilih ruangan, lalu klik tombol Reservasi Ruangan.</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-600 ring-1 ring-slate-200">
+                {{ $kelas->where('status', 'tersedia')->count() }} ruangan tersedia
+            </span>
+        </div>
+
+        <div class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            @forelse ($kelas as $room)
+                <div class="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Ruang</p>
+                            <h3 class="mt-1 text-lg font-bold tracking-tight text-slate-900">{{ $room->nama_kelas }}</h3>
+                        </div>
+                        <span @class([
+                            'inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1',
+                            'bg-emerald-50 text-emerald-700 ring-emerald-200' => $room->status === 'tersedia',
+                            'bg-rose-50 text-rose-700 ring-rose-200' => $room->status !== 'tersedia',
+                        ])>
+                            <span @class([
+                                'h-1.5 w-1.5 rounded-full',
+                                'bg-emerald-500' => $room->status === 'tersedia',
+                                'bg-rose-500' => $room->status !== 'tersedia',
+                            ])></span>
+                            {{ ucfirst($room->status) }}
+                        </span>
+                    </div>
+
+                    <dl class="mt-4 space-y-2 text-sm">
+                        <div class="flex items-center justify-between gap-3">
+                            <dt class="text-slate-500">Kapasitas</dt>
+                            <dd class="font-medium text-slate-800">{{ $room->kapasitas }} orang</dd>
+                        </div>
+                        <div>
+                            <dt class="text-slate-500">Fasilitas</dt>
+                            <dd class="mt-0.5 text-slate-700">{{ $room->fasilitas ?: '-' }}</dd>
+                        </div>
+                    </dl>
+
+                    <div class="mt-auto pt-5">
+                        @if ($room->status === 'tersedia')
+                            <a href="{{ route('peminjaman.create', $room) }}"
+                                class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/30">
+                                Reservasi Ruangan
+                            </a>
+                        @else
+                            <span class="inline-flex w-full cursor-not-allowed items-center justify-center rounded-xl bg-slate-100 px-3 py-2.5 text-sm font-semibold text-slate-400">
+                                Tidak tersedia
+                            </span>
+                        @endif
+                    </div>
+                </div>
+            @empty
+                <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-sm text-slate-500 sm:col-span-2 xl:col-span-4">
+                    Belum ada data ruangan.
+                </div>
+            @endforelse
+        </div>
+    </div>
+
     <div class="mt-6 grid gap-6 lg:grid-cols-3">
         <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-2">
             <h2 class="text-base font-semibold text-slate-900">Selamat datang di portal reservasi</h2>
@@ -59,9 +114,10 @@
                     </svg>
                 </span>
                 <div>
-                    <p class="text-sm font-semibold text-emerald-800">Login berhasil</p>
+                    <p class="text-sm font-semibold text-emerald-800">Siap mengajukan reservasi</p>
                     <p class="mt-0.5 text-sm text-emerald-700">
-                        Anda masuk sebagai mahasiswa. Menu pengajuan peminjaman akan tersedia pada tahap berikutnya.
+                        Pilih ruangan pada bagian <span class="font-semibold">Ruangan Tersedia</span>, lalu isi
+                        laporan reservasi dengan Nama, NIM, dan tujuan peminjaman.
                     </p>
                 </div>
             </div>
@@ -91,7 +147,66 @@
                     <dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Organisasi</dt>
                     <dd class="mt-0.5 font-medium text-slate-800">{{ auth()->user()->organisasi ?? '-' }}</dd>
                 </div>
+                @if (auth()->user()->deskripsi)
+                    <div>
+                        <dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Deskripsi</dt>
+                        <dd class="mt-0.5 leading-relaxed text-slate-800">{{ auth()->user()->deskripsi }}</dd>
+                    </div>
+                @endif
             </dl>
         </div>
+    </div>
+
+    <div class="mt-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-6 py-4">
+            <div>
+                <h2 class="text-base font-semibold text-slate-900">Riwayat Reservasi</h2>
+                <p class="mt-0.5 text-sm text-slate-500">Lima pengajuan terakhir Anda.</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+                {{ $riwayat->count() }} laporan
+            </span>
+        </div>
+
+        @if ($riwayat->isEmpty())
+            <p class="px-6 py-8 text-sm text-slate-500">
+                Belum ada laporan reservasi. Silakan pilih ruangan pada bagian Ruangan Tersedia.
+            </p>
+        @else
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-100 text-sm">
+                    <thead class="bg-slate-50/70 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+                        <tr>
+                            <th class="px-6 py-3">Ruangan</th>
+                            <th class="px-6 py-3">Tujuan</th>
+                            <th class="px-6 py-3">Tanggal</th>
+                            <th class="px-6 py-3">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        @foreach ($riwayat as $item)
+                            <tr class="align-top">
+                                <td class="whitespace-nowrap px-6 py-4 font-semibold text-slate-900">
+                                    {{ $item->kelas?->nama_kelas ?? '-' }}
+                                </td>
+                                <td class="max-w-md px-6 py-4 text-slate-600">{{ $item->keperluan }}</td>
+                                <td class="whitespace-nowrap px-6 py-4 text-slate-500">
+                                    {{ $item->created_at->format('d M Y') }}
+                                </td>
+                                <td class="whitespace-nowrap px-6 py-4">
+                                    <span @class([
+                                        'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1',
+                                        'bg-amber-50 text-amber-700 ring-amber-200' => $item->status === 'pending',
+                                        'bg-emerald-50 text-emerald-700 ring-emerald-200' => $item->status === 'disetujui',
+                                        'bg-rose-50 text-rose-700 ring-rose-200' => $item->status === 'ditolak',
+                                        'bg-slate-100 text-slate-600 ring-slate-200' => $item->status === 'dibatalkan',
+                                    ])>{{ ucfirst($item->status) }}</span>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @endif
     </div>
 @endsection

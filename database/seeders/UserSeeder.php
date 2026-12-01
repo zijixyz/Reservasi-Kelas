@@ -16,8 +16,8 @@ class UserSeeder extends Seeder
         User::create([
             'name' => 'Admin TU',
             'username' => 'admin',
-            'email' => 'admin@jember.ac.id',
-            'password' => bcrypt('password'),
+            'email' => 'admin@unej.ac.id',
+            'password' => bcrypt('admin321'),
             'role' => 'admin',
         ]);
 
@@ -25,10 +25,20 @@ class UserSeeder extends Seeder
         User::create([
             'name' => 'Aji Pangestu',
             'username' => 'aji',
-            'email' => 'aji@student.ac.id',
+            'email' => '252410103104@unej.ac.id',
             'nim' => '252410103104',
-            'organisasi' => 'HIMATIF',
-            'password' => bcrypt('password'),
+            'organisasi' => 'BEM',
+            'password' => bcrypt('mhs321'),
+            'role' => 'mahasiswa',
+        ]);
+
+        User::create([
+            'name' => 'Rizky Maulana Hidayat',
+            'username' => 'oris',
+            'email' => '252410103091@unej.ac.id',
+            'nim' => '252410103091',
+            'organisasi' => 'Astanawidya',
+            'password' => bcrypt('mhs321'),
             'role' => 'mahasiswa',
         ]);
     }

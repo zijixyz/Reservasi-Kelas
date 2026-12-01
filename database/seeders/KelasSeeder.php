@@ -14,8 +14,8 @@ class KelasSeeder extends Seeder
     {
         $data = [
             ['nama_kelas' => 'Lab Jaringan', 'kapasitas' => 30, 'fasilitas' => 'AC, Proyektor, Komputer', 'status' => 'tersedia'],
-            ['nama_kelas' => 'Ruang A101', 'kapasitas' => 40, 'fasilitas' => 'AC, Proyektor, Whiteboard', 'status' => 'tersedia'],
-            ['nama_kelas' => 'Ruang B202', 'kapasitas' => 25, 'fasilitas' => 'Kipas, Whiteboard', 'status' => 'tersedia'],
+            ['nama_kelas' => 'Ruang B1', 'kapasitas' => 40, 'fasilitas' => 'AC, Proyektor, Whiteboard', 'status' => 'tersedia'],
+            ['nama_kelas' => 'Ruang B2', 'kapasitas' => 25, 'fasilitas' => 'Kipas, Whiteboard', 'status' => 'tersedia'],
             ['nama_kelas' => 'A3.1', 'kapasitas' => 40, 'fasilitas' => 'AC, Proyektor, Whiteboard', 'status' => 'tersedia'],
             ['nama_kelas' => 'A3.2', 'kapasitas' => 40, 'fasilitas' => 'AC, Proyektor, Whiteboard', 'status' => 'tersedia'],
             ['nama_kelas' => 'A3.3', 'kapasitas' => 30, 'fasilitas' => 'AC, Proyektor, Whiteboard', 'status' => 'tersedia'],

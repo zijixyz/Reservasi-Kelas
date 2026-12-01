@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PeminjamanController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\KelasController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -51,8 +52,13 @@ Route::middleware('auth')->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth', 'role:admin'])->group(function () {
-    Route::get('/admin/dashboard', [DashboardController::class, 'admin'])
-        ->name('admin.dashboard');
+    Route::get('/admin/dashboard', [DashboardController::class, 'admin'])->name('admin.dashboard');
+    Route::patch('/admin/peminjaman/{peminjaman}', [PeminjamanController::class, 'updateStatus'])->name('admin.peminjaman.update');
+    Route::resource('admin/kelas', KelasController::class)
+        ->names('admin.kelas')
+        ->parameters(['kelas' => 'kelas']);
+    Route::get('/admin/peminjaman/{peminjaman}/cetak', [PeminjamanController::class, 'cetakPdf'])
+        ->name('admin.peminjaman.cetak');
 });
 
 Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
@@ -64,4 +70,8 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
 
     Route::post('/reservasi/{kelas}', [PeminjamanController::class, 'store'])
         ->name('peminjaman.store');
+    Route::patch('/peminjaman/{peminjaman}/batal', [PeminjamanController::class, 'batalkan'])
+        ->name('mahasiswa.peminjaman.batal');
+    Route::get('/peminjaman/{peminjaman}/cetak', [PeminjamanController::class, 'cetakPdf'])
+        ->name('peminjaman.cetak');
 });

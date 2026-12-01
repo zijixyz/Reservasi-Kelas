@@ -64,6 +64,35 @@
                     @enderror
                 </div>
 
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label for="tanggal" class="block text-sm font-semibold text-slate-700">Tanggal Peminjaman</label>
+                        <input id="tanggal" name="tanggal" type="date" value="{{ old('tanggal') }}" required
+                            class="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10">
+                        @error('tanggal')
+                            <p class="mt-1.5 text-sm font-medium text-rose-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="jam_mulai" class="block text-sm font-semibold text-slate-700">Jam Mulai</label>
+                            <input id="jam_mulai" name="jam_mulai" type="time" value="{{ old('jam_mulai') }}" required
+                                class="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10">
+                            @error('jam_mulai')
+                                <p class="mt-1.5 text-sm font-medium text-rose-600">{{ $message }}</p>
+                            @enderror
+                        </div>
+                        <div>
+                            <label for="jam_selesai" class="block text-sm font-semibold text-slate-700">Jam Selesai</label>
+                            <input id="jam_selesai" name="jam_selesai" type="time" value="{{ old('jam_selesai') }}" required
+                                class="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10">
+                            @error('jam_selesai')
+                                <p class="mt-1.5 text-sm font-medium text-rose-600">{{ $message }}</p>
+                            @enderror
+                        </div>
+                    </div>
+                </div>
+
                 <div>
                     <label for="tujuan" class="block text-sm font-semibold text-slate-700">Tujuan Reservasi</label>
                     <textarea id="tujuan" name="tujuan" rows="4" required

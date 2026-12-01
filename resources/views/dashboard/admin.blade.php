@@ -3,14 +3,26 @@
 @section('title', 'Dashboard Admin')
 
 @section('content')
-    <div class="flex flex-col gap-1">
-        <p class="text-sm font-medium text-indigo-600">Dashboard Admin</p>
-        <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            Halo, {{ auth()->user()->name }} 👋
-        </h1>
-        <p class="mt-1 text-sm text-slate-500">
-            Ringkasan data reservasi kelas hari ini.
-        </p>
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex flex-col gap-1">
+            <p class="text-sm font-medium text-indigo-600">Dashboard Admin</p>
+            <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                Halo, {{ auth()->user()->name }} 👋
+            </h1>
+            <p class="mt-1 text-sm text-slate-500">
+                Ringkasan data reservasi kelas hari ini.
+            </p>
+        </div>
+
+        <!-- Tombol Kelola Kelas yang baru -->
+        <div class="shrink-0">
+            <a href="{{ route('admin.kelas.index') }}" class="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-500/30">
+                <svg class="mr-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                Kelola Data Kelas
+            </a>
+        </div>
     </div>
 
     <div class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -93,12 +105,44 @@
             </ul>
         </div>
 
-        <div class="rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-600 to-violet-600 p-6 text-white shadow-lg shadow-indigo-600/20">
-            <h2 class="text-base font-semibold">Menu pengelolaan</h2>
-            <p class="mt-2 text-sm leading-relaxed text-indigo-100">
-                Fitur pengelolaan kelas dan peminjaman akan tersedia pada tahap pengembangan berikutnya.
-            </p>
-            <p class="mt-6 text-xs font-medium text-indigo-200">Tahap saat ini: Login &amp; Autentikasi</p>
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-1">
+            <h2 class="text-base font-semibold text-slate-900">Butuh Verifikasi</h2>
+            <p class="mt-1 text-sm text-slate-500">Pengajuan terbaru yang menunggu tindakan Anda.</p>
+
+            @if($peminjamanPending->isEmpty())
+                <div class="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-sm text-slate-500">
+                    Tidak ada pengajuan yang menunggu. Semua beres!
+                </div>
+            @else
+                <div class="mt-4 space-y-3">
+                    @foreach($peminjamanPending as $p)
+                        <div class="rounded-xl border border-slate-200 p-4">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <p class="font-bold text-slate-900">{{ $p->user->name ?? $p->nama_peminjam }}</p>
+                                    <p class="text-xs text-slate-500">{{ $p->kelas->nama_kelas }} &middot; {{ \Carbon\Carbon::parse($p->tanggal)->format('d M Y') }}</p>
+                                    <p class="text-xs text-slate-500">{{ $p->jam_mulai }} - {{ $p->jam_selesai }}</p>
+                                </div>
+                                <span class="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-700 ring-1 ring-amber-200">Pending</span>
+                            </div>
+
+                            <div class="mt-3 flex gap-2">
+                                <form action="{{ route('admin.peminjaman.update', $p->id_peminjaman) }}" method="POST" class="flex-1">
+                                    @csrf
+                                    @method('PATCH')
+                                    <input type="hidden" name="status" value="disetujui">
+                                    <button type="submit" class="w-full rounded-lg bg-emerald-600 px-2 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700">Setujui</button>
+                                </form>
+                                <form action="{{ route('admin.peminjaman.update', $p->id_peminjaman) }}" method="POST" class="flex-1">
+                                    @csrf
+                                    @method('PATCH')
+                                    <input type="hidden" name="status" value="ditolak">
+                                    <button type="submit" class="w-full rounded-lg bg-rose-600 px-2 py-1.5 text-xs font-semibold text-white hover:bg-rose-700">Tolak</button>
+                                </form>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
         </div>
-    </div>
 @endsection

@@ -157,7 +157,7 @@
         </div>
     </div>
 
-    <div class="mt-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div class="mt-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-6 py-4">
             <div>
                 <h2 class="text-base font-semibold text-slate-900">Riwayat Reservasi</h2>
@@ -181,6 +181,7 @@
                             <th class="px-6 py-3">Tujuan</th>
                             <th class="px-6 py-3">Tanggal</th>
                             <th class="px-6 py-3">Status</th>
+                            <th class="px-6 py-3 text-right">Aksi</th> <!-- KOLOM BARU -->
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
@@ -191,7 +192,8 @@
                                 </td>
                                 <td class="max-w-md px-6 py-4 text-slate-600">{{ $item->keperluan }}</td>
                                 <td class="whitespace-nowrap px-6 py-4 text-slate-500">
-                                    {{ $item->created_at->format('d M Y') }}
+                                    {{ \Carbon\Carbon::parse($item->tanggal)->format('d M Y') }}
+                                    <span class="block text-xs text-slate-400">{{ $item->jam_mulai }} - {{ $item->jam_selesai }}</span>
                                 </td>
                                 <td class="whitespace-nowrap px-6 py-4">
                                     <span @class([
@@ -201,6 +203,24 @@
                                         'bg-rose-50 text-rose-700 ring-rose-200' => $item->status === 'ditolak',
                                         'bg-slate-100 text-slate-600 ring-slate-200' => $item->status === 'dibatalkan',
                                     ])>{{ ucfirst($item->status) }}</span>
+                                </td>
+                                <!-- BAGIAN TOMBOL BATALKAN -->
+                                <td class="whitespace-nowrap px-6 py-4 text-right">
+                                    @if ($item->status === 'pending')
+                                        <form action="{{ route('mahasiswa.peminjaman.batal', $item->id_peminjaman) }}" method="POST" onsubmit="return confirm('Yakin ingin membatalkan peminjaman ini?')" class="inline-block">
+                                            @csrf
+                                            @method('PATCH')
+                                            <button type="submit" class="rounded-lg bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 ring-1 ring-rose-200 transition hover:bg-rose-100">
+                                                Batalkan
+                                            </button>
+                                        </form>
+                                    @elseif ($item->status === 'disetujui')
+                                        <a href="{{ route('peminjaman.cetak', $item->id_peminjaman) }}" target="_blank" class="inline-block rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-200 transition hover:bg-indigo-100">
+                                            Cetak PDF
+                                        </a>
+                                    @else
+                                        <span class="text-xs text-slate-400">-</span>
+                                    @endif
                                 </td>
                             </tr>
                         @endforeach

@@ -12,13 +12,18 @@ class DashboardController extends Controller
     /**
      * Dashboard untuk admin TU.
      */
-    public function admin(): View
+        public function admin(): View
     {
         return view('dashboard.admin', [
             'totalKelas' => Kelas::count(),
             'totalPeminjaman' => Peminjaman::count(),
             'totalMenunggu' => Peminjaman::where('status', 'pending')->count(),
             'totalMahasiswa' => User::where('role', 'mahasiswa')->count(),
+            // TAMBAHKAN BARIS INI: Ambil semua peminjaman yang pending, urutkan dari yang terbaru
+            'peminjamanPending' => Peminjaman::with(['user', 'kelas'])
+                                            ->where('status', 'pending')
+                                            ->latest()
+                                            ->get(),
         ]);
     }
 

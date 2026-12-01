@@ -13,7 +13,7 @@ class KelasSeeder extends Seeder
     public function run(): void
     {
         $data = [
-            ['nama_kelas' => 'Lab Jaringan', 'kapasitas' => 30, 'fasilitas' => 'AC, Proyektor, Komputer', 'status' => 'tersedia'],
+            ['nama_kelas' => 'Lab RPL', 'kapasitas' => 10, 'fasilitas' => 'AC, Proyektor, Komputer', 'status' => 'tersedia'],
             ['nama_kelas' => 'Ruang B1', 'kapasitas' => 40, 'fasilitas' => 'AC, Proyektor, Whiteboard', 'status' => 'tersedia'],
             ['nama_kelas' => 'Ruang B2', 'kapasitas' => 25, 'fasilitas' => 'Kipas, Whiteboard', 'status' => 'tersedia'],
             ['nama_kelas' => 'A3.1', 'kapasitas' => 40, 'fasilitas' => 'AC, Proyektor, Whiteboard', 'status' => 'tersedia'],

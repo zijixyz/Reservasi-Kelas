@@ -7,20 +7,20 @@ use Illuminate\Http\Request;
 
 class KelasController extends Controller
 {
-    // 1. Menampilkan daftar semua kelas
+    // Menampilkan daftar semua kelas
     public function index()
     {
         $kelas = Kelas::orderBy('nama_kelas')->get();
         return view('admin.kelas.index', compact('kelas'));
     }
 
-    // 2. Menampilkan form tambah kelas
+    // Menampilkan form tambah kelas
     public function create()
     {
         return view('admin.kelas.create');
     }
 
-    // 3. Menyimpan kelas baru
+    // Menyimpan kelas baru
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -36,13 +36,13 @@ class KelasController extends Controller
             ->with('status', 'Kelas berhasil ditambahkan.');
     }
 
-    // 4. Menampilkan form edit kelas
+    // Menampilkan form edit kelas
     public function edit(Kelas $kelas)
     {
         return view('admin.kelas.edit', compact('kelas'));
     }
 
-    // 5. Menyimpan perubahan kelas
+    // Menyimpan perubahan kelas
     public function update(Request $request, Kelas $kelas)
     {
         $validated = $request->validate([
@@ -58,7 +58,7 @@ class KelasController extends Controller
             ->with('status', 'Kelas berhasil diperbarui.');
     }
 
-    // 6. Menghapus kelas
+    // Menghapus kelas
     public function destroy(Kelas $kelas)
     {
         $kelas->delete();

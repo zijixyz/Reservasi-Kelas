@@ -12,7 +12,7 @@ use Illuminate\View\View;
 class LoginController extends Controller
 {
     /**
-     * Tampilkan halaman form login.
+     * Halaman form login.
      */
     public function create(): View
     {
@@ -20,7 +20,7 @@ class LoginController extends Controller
     }
 
     /**
-     * Proses autentikasi user (admin maupun mahasiswa).
+     * Autentikasi user.
      */
     public function store(Request $request): RedirectResponse
     {
@@ -59,7 +59,7 @@ class LoginController extends Controller
     }
 
     /**
-     * Tentukan halaman tujuan setelah login berdasarkan role.
+     * Halaman tujuan setelah login berdasarkan role.
      */
     private function dashboardRoute(Request $request): string
     {

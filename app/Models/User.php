@@ -36,7 +36,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Apakah user ini admin TU?
+     * Validasi admin.
      */
     public function isAdmin(): bool
     {

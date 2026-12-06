@@ -35,7 +35,7 @@ Route::post('/logout', [LoginController::class, 'destroy'])
 
 /*
 |--------------------------------------------------------------------------
-| Profil (semua pengguna yang sudah login)
+| Profil
 |--------------------------------------------------------------------------
 */
 Route::middleware('auth')->group(function () {
@@ -48,7 +48,7 @@ Route::middleware('auth')->group(function () {
 
 /*
 |--------------------------------------------------------------------------
-| Dashboard (dilindungi login + role)
+| Dashboard
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth', 'role:admin'])->group(function () {

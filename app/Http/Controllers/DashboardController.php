@@ -10,7 +10,7 @@ use Illuminate\View\View;
 class DashboardController extends Controller
 {
     /**
-     * Dashboard untuk admin TU.
+     * Dashboard admin.
      */
         public function admin(): View
     {
@@ -19,7 +19,6 @@ class DashboardController extends Controller
             'totalPeminjaman' => Peminjaman::count(),
             'totalMenunggu' => Peminjaman::where('status', 'pending')->count(),
             'totalMahasiswa' => User::where('role', 'mahasiswa')->count(),
-            // TAMBAHKAN BARIS INI: Ambil semua peminjaman yang pending, urutkan dari yang terbaru
             'peminjamanPending' => Peminjaman::with(['user', 'kelas'])
                                             ->where('status', 'pending')
                                             ->latest()
@@ -28,7 +27,7 @@ class DashboardController extends Controller
     }
 
     /**
-     * Dashboard untuk mahasiswa.
+     * Dashboard mahasiswa.
      */
     public function user(): View
     {

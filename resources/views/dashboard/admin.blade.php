@@ -7,14 +7,14 @@
         <div class="flex flex-col gap-1">
             <p class="text-sm font-medium text-indigo-600">Dashboard Admin</p>
             <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                Halo, {{ auth()->user()->name }} 👋
+                Halo, {{ auth()->user()->name }}
             </h1>
             <p class="mt-1 text-sm text-slate-500">
-                Ringkasan data reservasi kelas hari ini.
+                Ringkasan data reservasi kelas.
             </p>
         </div>
 
-        <!-- Tombol Kelola Kelas yang baru -->
+        <!-- Kelola Kelas yang baru -->
         <div class="shrink-0">
             <a href="{{ route('admin.kelas.index') }}" class="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-500/30">
                 <svg class="mr-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -92,7 +92,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
                         </svg>
                     </span>
-                    Dapat mengelola data kelas dan peminjaman.
+                    Melihat daftar ruangan.
                 </li>
                 <li class="flex items-center gap-3">
                     <span class="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
@@ -100,7 +100,47 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
                         </svg>
                     </span>
-                    Dapat menyetujui atau menolak pengajuan peminjaman.
+                    Dashboard admin.
+                </li>
+                <li class="flex items-center gap-3">
+                    <span class="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
+                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                        </svg>
+                    </span>
+                    Validasi laporan.
+                </li>
+                <li class="flex items-center gap-3">
+                    <span class="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
+                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                        </svg>
+                    </span>
+                    Melihat laporan peminjaman ruangan.
+                </li>
+                <li class="flex items-center gap-3">
+                    <span class="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
+                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                        </svg>
+                    </span>
+                    Menambah daftar ruangan.
+                </li>
+                <li class="flex items-center gap-3">
+                    <span class="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
+                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                        </svg>
+                    </span>
+                    Mengubah daftar ruangan.
+                </li>
+                <li class="flex items-center gap-3">
+                    <span class="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
+                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                        </svg>
+                    </span>
+                    Menghapus daftar ruangan.
                 </li>
             </ul>
         </div>

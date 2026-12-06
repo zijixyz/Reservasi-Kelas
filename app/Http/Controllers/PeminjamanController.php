@@ -12,7 +12,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 class PeminjamanController extends Controller
 {
     /**
-     * Tampilkan form "buat laporan" reservasi untuk ruangan tertentu.
+     * Form buat laporan reservasi.
      */
     public function create(Kelas $kelas): View
     {
@@ -22,7 +22,7 @@ class PeminjamanController extends Controller
     }
 
     /**
-     * Simpan laporan reservasi yang dikirim mahasiswa.
+     * Simpan laporan reservasi.
      */
     public function store(Request $request, Kelas $kelas): RedirectResponse
     {
@@ -89,7 +89,7 @@ class PeminjamanController extends Controller
     }
 
     /**
-     * Update status peminjaman (Setujui / Tolak) oleh Admin.
+     * Update status peminjaman.
      */
     public function updateStatus(Request $request, Peminjaman $peminjaman): RedirectResponse
     {
@@ -104,44 +104,37 @@ class PeminjamanController extends Controller
         return back()->with('status', 'Peminjaman berhasil ' . $request->status . '.');
     }
 
-        /**
-     * Batalkan peminjaman oleh mahasiswa (hanya jika status masih pending).
+     /**
+     * Batal peminjaman.
      */
     public function batalkan(Peminjaman $peminjaman): RedirectResponse
     {
-        // 1. Pastikan peminjaman ini milik user yang sedang login
         if ($peminjaman->id_user !== auth()->id()) {
             abort(403, 'Anda tidak berhak membatalkan peminjaman ini.');
         }
 
-        // 2. Pastikan statusnya masih pending
         if ($peminjaman->status !== 'pending') {
             return back()->with('error', 'Hanya peminjaman dengan status pending yang dapat dibatalkan.');
         }
 
-        // 3. Ubah status menjadi dibatalkan
         $peminjaman->update(['status' => 'dibatalkan']);
 
         return back()->with('status', 'Peminjaman berhasil dibatalkan.');
     }
 
     /**
-     * Cetak bukti peminjaman dalam format PDF.
+     * Cetak peminjaman.
      */
     public function cetakPdf(Peminjaman $peminjaman)
     {
-        // Pastikan hanya pemilik data atau admin yang bisa mencetak
         if (auth()->user()->role !== 'admin' && $peminjaman->id_user !== auth()->id()) {
             abort(403);
         }
 
-        // Ambil data lengkap peminjaman beserta relasinya (user dan kelas)
         $peminjaman->load(['user', 'kelas']);
 
-        // Arahkan ke view khusus PDF, kirim data peminjaman
         $pdf = Pdf::loadView('pdf.bukti_peminjaman', compact('peminjaman'));
 
-        // Unduh file PDF dengan nama tertentu
         return $pdf->download('Bukti_Peminjaman_' . $peminjaman->id_peminjaman . '.pdf');
     }
 }

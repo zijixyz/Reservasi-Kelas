@@ -6,7 +6,7 @@
     <div class="flex flex-col gap-1">
         <p class="text-sm font-medium text-emerald-600">Dashboard Mahasiswa</p>
         <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            Halo, {{ auth()->user()->name }} 👋
+            Halo, {{ auth()->user()->name }}
         </h1>
     </div>
 
